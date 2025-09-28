@@ -1,0 +1,48 @@
+Number of questions per run: 5 (configurable)
+
+Time limit per question: optional (implementation detail; plan for accepting/ignoring timing)
+
+Player mode: single-player (can be extended)
+
+Scoring: +1 for correct (response formatted as a question and content matched), 0 otherwise
+
+Input normalization: case-insensitive; trim whitespace
+
+Data source: in-code questions array (can be loaded from file later)
+
+End-of-game: display final score, list of missed questions + correct responses
+
+main() — program entry; orchestrates program flow 
+loadQuestions() — returns an array/list of question objects
+askQuestions(questions) — loop through questions, call submodules
+askQuestion(questionObj) — display clue, collect answer
+checkAnswer(playerResponse, questionObj) — selection: compare normalized answer and ensure question format
+updateScore(isCorrect) — simple sequence to adjust score
+showResults(score, total, missedList) — final display
+id: integer
+clue: string
+correct_response : string
+
+Clue: "The process by which plants convert sunlight into chemical energy."
+Correct response: "What is photosynthesis?"
+
+Clue: "This U.S. state is nicknamed the 'Sunshine State'."
+Correct response: "What is Florida?"
+
+Clue: "He wrote the play 'Romeo and Juliet'."
+Correct response: "Who is William Shakespeare?"
+
+Clue: "The largest planet in our solar system."
+Correct response: "What is Jupiter?"
+
+Clue: "The chemical symbol for water."
+Correct response: "What is H2O?"
+
+main() calls loadQuestions().
+main() calls askQuestions(questions).
+askQuestions initializes score = 0, missed = [], loops over questions:
+calls askQuestion(q) to present the clue, get response
+calls checkAnswer(response, q) → returns boolean
+increments score or appends to missed
+After loop, showResults(score, total, missed) displays final summary and ends.
+

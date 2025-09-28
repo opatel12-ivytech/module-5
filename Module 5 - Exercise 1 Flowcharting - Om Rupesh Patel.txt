@@ -1,0 +1,36 @@
+Start
+  |
+  v
+[Load questions & init score]
+  |
+  v
+[FOR each question]
+  |
+  v
+[Display clue -> Get response]
+  |
+  v
+[Is response in question form?] --No--> [Prompt to re-enter] --> back to [Display clue -> Get response]
+  |
+ Yes
+  |
+  v
+[Compare canonical answers]
+  |        \
+  |         \
+  v          v
+[Correct?]  No --> [Add to missed list]
+  |
+ Yes
+  |
+  v
+[Increment score]
+  |
+  v
+[Next question or Exit Loop]
+  |
+  v
+[ShowResults]
+  |
+  v
+ End
